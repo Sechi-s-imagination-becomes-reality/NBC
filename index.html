@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#000000">
 <title>산신 커뮤니티</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;
@@ -32,6 +33,20 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .status .r{display:flex;gap:6px;align-items:center}
 .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:4}
 .lockicon{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:2;opacity:.95}
+html:lang(ja) body,html:lang(zh-Hans) body{word-break:normal;line-break:strict}
+html:lang(ja) *,html:lang(zh-Hans) *{word-break:normal!important}
+#globe{position:absolute;top:58px;left:calc(50% + 18px);z-index:10;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+#langMenu{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:11;border-radius:20px;padding:6px;display:flex;flex-direction:column;min-width:150px}
+#langMenu[hidden]{display:none}
+#langMenu button{height:40px;border-radius:14px;font-size:15px;font-weight:600;text-align:left;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+#langMenu button[aria-checked="true"]{background:rgba(255,255,255,.22)}
+#langMenu button[aria-checked="true"]::after{content:"✓";font-weight:700}
+#subs{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sub{position:absolute;transform:translateX(-50%);text-align:center;white-space:pre-line;font-weight:800;line-height:1.28;letter-spacing:-.2px;
+  font-family:"Jua","Apple SD Gothic Neo",Pretendard,sans-serif;
+  text-shadow:0 0 2px #1d2a10,0 0 2px #1d2a10,1px 1px 1px #1d2a10,-1px 1px 1px #1d2a10,1px -1px 1px #1d2a10,-1px -1px 1px #1d2a10,0 2px 6px rgba(0,0,0,.6)}
+.sub.G{color:#dff3a6}
+.sub.P{color:#ffc2d1;text-shadow:0 0 2px #4a1d28,0 0 2px #4a1d28,1px 1px 1px #4a1d28,-1px 1px 1px #4a1d28,1px -1px 1px #4a1d28,-1px -1px 1px #4a1d28,0 2px 6px rgba(0,0,0,.6)}
 .clock{position:absolute;top:92px;left:0;right:0;text-align:center;z-index:2;text-shadow:0 2px 20px rgba(0,0,0,.18)}
 .clock .date{font-size:20px;font-weight:600;letter-spacing:.2px;opacity:.95}
 .clock .time{font-size:104px;font-weight:700;line-height:1;letter-spacing:-3px;margin-top:2px;
@@ -116,7 +131,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .btn-no:active,.btn-yes:active{transform:scale(.97)}
 
 /* ---------- live ---------- */
-#live{position:absolute;inset:0;z-index:9;background:#000;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.85,.25,1)}
+#live{position:absolute;inset:0;z-index:12;background:#000;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.85,.25,1)}
 #live.on{transform:none}
 #vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .shadeT{position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}
@@ -221,9 +236,16 @@ button{cursor:pointer;border:0;background:none;padding:0}
         <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="rgba(255,255,255,.5)"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="rgba(255,255,255,.5)"/></svg>
       </span>
     </div>
+    <button id="globe" class="glass" aria-label="언어 선택 / Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 4 6.2 4 9.5s-1.2 6.5-4 9.5M12 2.5c-2.8 3-4 6.2-4 9.5s1.2 6.5 4 9.5"/></svg></button>
+    <div id="langMenu" class="glass" role="menu" hidden>
+      <button data-lang="ko" role="menuitemradio">한국어</button>
+      <button data-lang="zh" role="menuitemradio">中文</button>
+      <button data-lang="en" role="menuitemradio">English</button>
+      <button data-lang="ja" role="menuitemradio">日本語</button>
+    </div>
     <svg class="lockicon" width="14" height="19" viewBox="0 0 14 19" fill="#fff"><path d="M3 7V5a4 4 0 0 1 8 0v2" stroke="#fff" stroke-width="2" fill="none"/><rect x="0" y="7" width="14" height="12" rx="3"/></svg>
     <div class="clock">
-      <div class="date">10월 22일 수요일</div>
+      <div class="date" data-i18n="date">10월 22일 수요일</div>
       <div class="time">19:06</div>
     </div>
 
@@ -240,21 +262,21 @@ button{cursor:pointer;border:0;background:none;padding:0}
     <div id="invite" class="glass" role="dialog" aria-modal="true" aria-labelledby="invT">
      <div class="pane" id="paneInvite">
       <div class="ihead"><div class="appic"><svg class="logo" viewBox="7 3 86 89"><use href="#hlogo"/></svg></div>
-      <div class="from">산신 커뮤니티 · 화상 회의</div></div>
-      <h2 id="invT">'서하' 님이 화상 회의에 초대하셨습니다.</h2>
-      <p>수락하시겠습니까?</p>
+      <div class="from" data-i18n="app">산신 커뮤니티 · 화상 회의</div></div>
+      <h2 id="invT" data-i18n="invite">'서하' 님이 화상 회의에 초대하셨습니다.</h2>
+      <p data-i18n="ask">수락하시겠습니까?</p>
       <div class="btns">
-        <button class="btn-no" id="noBtn">거절</button>
-        <button class="btn-yes" id="yesBtn">수락</button>
+        <button class="btn-no" id="noBtn" data-i18n="no">거절</button>
+        <button class="btn-yes" id="yesBtn" data-i18n="yes">수락</button>
       </div>
      </div>
      <div class="pane" id="paneMsg">
       <div class="mhead">
         <div class="appic"><svg class="logo" viewBox="7 3 86 89"><use href="#hlogo"/></svg></div>
-        <div><b>서하(청령산)</b><span>산신 커뮤니티 · 지금</span></div>
+        <div><b>서하(청령산)</b><span data-i18n="appNow">산신 커뮤니티 · 지금</span></div>
       </div>
-      <div class="bubble">각 산의 산신 및 담당 권속께서는 필히 참석해달라고 말씀 드렸을텐데요.</div>
-      <button class="btn-ok" id="okBtn">확인</button>
+      <div class="bubble" data-i18n="seohaMsg">각 산의 산신 및 담당 권속께서는 필히 참석해달라고 말씀 드렸을텐데요.</div>
+      <button class="btn-ok" id="okBtn" data-i18n="ok">확인</button>
      </div>
     </div>
   </div>
@@ -263,6 +285,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
   <section id="live" aria-hidden="true">
     <audio id="bgm" src="music.mp3" preload="auto"></audio>
     <video id="vid" src="live.mp4" playsinline webkit-playsinline muted preload="auto"></video>
+    <div id="subs" aria-live="polite"></div>
     <div class="shadeT"></div><div class="shadeB"></div>
     <div class="lhead">
       <div class="av"><svg viewBox="0 0 24 24" fill="#f2f2f7"><circle cx="12" cy="8" r="5"/><path d="M2 24c0-6 4.5-9.5 10-9.5S22 18 22 24z"/></svg><img id="jiwooAv" src="profile.jpg" alt="" onerror="this.remove()"></div>
@@ -277,8 +300,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
     <div id="hearts"></div>
     <div class="lfoot">
       <form class="inp" id="form" autocomplete="off">
-        <input id="msg" maxlength="120" placeholder="댓글 달기..." enterkeyhint="send">
-        <button class="send" type="submit">게시</button>
+        <input id="msg" maxlength="120" placeholder="댓글 달기..." data-i18n-ph="comment" enterkeyhint="send">
+        <button class="send" type="submit" data-i18n="post">게시</button>
       </form>
       <button id="heartBtn" aria-label="하트 보내기">
         <svg width="30" height="27" viewBox="0 0 30 27"><path d="M15 26S1 17.6 1 8.4A7.4 7.4 0 0 1 15 4.9 7.4 7.4 0 0 1 29 8.4C29 17.6 15 26 15 26z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>
@@ -287,9 +310,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
     </div>
     <div id="ended">
       <div class="card glass">
-        <h3>회의가 종료되었습니다</h3>
-        <p>산신 커뮤니티 · 화상 회의</p>
-        <button id="replay">다시 보기</button>
+        <h3 data-i18n="ended">회의가 종료되었습니다</h3>
+        <p data-i18n="app">산신 커뮤니티 · 화상 회의</p>
+        <button id="replay" data-i18n="replay">다시 보기</button>
       </div>
     </div>
   </section>
@@ -317,67 +340,230 @@ const NAMES = ["커피","시계","아이폰","우산","연필","머그컵","지�
 
 // 산신들의 정해진 댓글 (원본 1배속 시각 × 1.25 = 0.8배속 영상 기준 초)
 const SCRIPT = [
-  {"t": 10.0, "name": "백운(수롹산)", "body": "야 너네 목소리 안 들려"},
-  {"t": 12.75, "name": "서하(청령산)", "body": "낙화산 산신님, 음성 확인 부탁드립니다."},
-  {"t": 15.75, "name": "도담(설앙산)", "body": "자막은 잘 보여"},
-  {"t": 19.12, "name": "백운(수롹산)", "body": "니네 일부러 소리 껐지ㅡㅡ"},
-  {"t": 30.75, "name": "백운(수롹산)", "body": "뭐가 그렇게 신나냐 너넨"},
-  {"t": 32.12, "name": "서하(청령산)", "body": "첫 번째와 두 번째는 획의 굵기가 다릅니다."},
-  {"t": 33.5, "name": "도담(설앙산)", "body": "솔직히 너네가 봐도 차이 안 나지? 이걸 왜 회의로 열었을까."},
-  {"t": 35.12, "name": "백운(수롹산)", "body": "야 이안아 지우한테서 좀 떨어져 봐ㅋㅋㅋ"},
-  {"t": 37.75, "name": "서하(청령산)", "body": "회의에 집중해 주십시오."},
-  {"t": 50.38, "name": "백운(수롹산)", "body": "아니 나 지우 저렇게 웃는 거 처음 봄……."},
-  {"t": 51.75, "name": "도담(설앙산)", "body": "저걸 처음 본다고? 저 염장질을 처음 본다고?"},
-  {"t": 52.88, "name": "백운(수롹산)", "body": "아니 진짜 너 이렇게까지 웃을 수 있는 애였냐"},
-  {"t": 53.88, "name": "해나(우안산 권속)", "body": "이안님이랑 계실 때는 늘 저러십니다."},
-  {"t": 55.12, "name": "도담(설앙산)", "body": "또 지들만의 세상이지 또."},
-  {"t": 56.38, "name": "서하(청령산)", "body": "엄연히 다릅니다. 진지하게 골라 주십시오."},
-  {"t": 59.25, "name": "태을(산령부)", "body": "웃음이 많아진건 좋은 일이다."},
-  {"t": 61.25, "name": "백운(수롹산)", "body": "야 염장질이라는 단어가 그렇게 웃겨?"},
-  {"t": 62.88, "name": "도담(설앙산)", "body": "아주 신났네 그냥"},
-  {"t": 64.38, "name": "백운(수롹산)", "body": "아니 회의하다 말고 둘이 왜 저래ㅡㅡ"},
-  {"t": 66.38, "name": "서하(청령산)", "body": "두 분, 회의에 집중해 주십시오."},
-  {"t": 72.5, "name": "백운(수롹산)", "body": "아니 니네 둘만 사랑할 줄 아냐고."},
-  {"t": 74.12, "name": "도담(설앙산)", "body": "백운 그만해. 말할수록 더 저럴 듯."},
-  {"t": 76.25, "name": "해나(우안산 권속)", "body": "이제 시작입니다... 저거는 평소의 반의 반도 안 됩니다."},
-  {"t": 79.0, "name": "백운(수롹산)", "body": "ㄷㄷ 나 쟤네랑 안 놀래 이제"},
-  {"t": 85.0, "name": "백운(수롹산)", "body": "아!!!!!!!!!!!"},
-  {"t": 86.38, "name": "도담(설앙산)", "body": "하……."},
-  {"t": 87.75, "name": "백운(수롹산)", "body": "나 회의 나가도 되냐?"},
-  {"t": 89.25, "name": "해나(우안산 권속)", "body": "저는 구십 년째 근무 중입니다."},
-  {"t": 90.88, "name": "서하(청령산)", "body": "백운님. 자리를 지켜 주십시오."},
-  {"t": 93.0, "name": "백운(수롹산)", "body": "안 궁금하다고"},
-  {"t": 94.12, "name": "백운(수롹산)", "body": "안 궁금해"},
-  {"t": 95.5, "name": "태을(산령부)", "body": "그냥 둬라. 둘이 좋아 죽겠다는데."},
-  {"t": 97.0, "name": "다래(수롹산 권속)", "body": "백운님 앞으로도 잘 모시겠습니다."},
-  {"t": 98.12, "name": "백운(수롹산)", "body": "미친 거지? 응?"},
-  {"t": 99.0, "name": "해나(우안산 권속)", "body": "견디셔야 합니다."},
-  {"t": 99.88, "name": "도담(설앙산)", "body": "나 그냥 사랑 모를게"},
-  {"t": 100.62, "name": "백운(수롹산)", "body": "나 회의 나가도 되냐?"},
-  {"t": 101.25, "name": "바우(설앙산 권속)", "body": "해나야 오늘은 내가 차 내올게..."},
-  {"t": 102.0, "name": "서하(청령산)", "body": "백운님. 자리를 지켜 주십시오."},
-  {"t": 102.75, "name": "백운(수롹산)", "body": "무슨 의미겠냐?? 네 권속 안쓰럽다는 거 아니겠냐???"},
-  {"t": 104.0, "name": "도담(설앙산)", "body": "내 권속한테 시비 걸지 마라"},
-  {"t": 105.0, "name": "서하(청령산)", "body": "제발 회의에 집중해 주십시오 여러분."},
-  {"t": 106.62, "name": "백운(수롹산)", "body": "아 서하 표정 봐ㅋㅋㅋㅋㅋㅋ"},
-  {"t": 108.0, "name": "서하(청령산)", "body": "백운님 제발 집중."},
-  {"t": 115.62, "name": "백운(수롹산)", "body": "이제 쟤까지 난리다"},
-  {"t": 116.88, "name": "도담(설앙산)", "body": "네가 빌미를 줬잖아......"},
-  {"t": 118.12, "name": "해나(우안산 권속)", "body": "여기서 마무리하시는 건 어떠신가요..."},
-  {"t": 119.25, "name": "백운(수롹산)", "body": "그래 다~ 내 탓이다 500년을 내가 건드렸다 그래"},
-  {"t": 120.62, "name": "서하(청령산)", "body": "글꼴은 기존 서식을 유지하는 것으로 정리하겠습니다."},
-  {"t": 122.0, "name": "도담(설앙산)", "body": "드디어."}
+  {"t": 10.0, "name": "백운(수롹산)", "body": "야 너네 목소리 안 들려", "tr": {"en": "Hey, we can't hear you guys", "ja": "おい、お前らの声聞こえないぞ", "zh": "喂，听不到你们的声音"}},
+  {"t": 12.75, "name": "서하(청령산)", "body": "낙화산 산신님, 음성 확인 부탁드립니다.", "tr": {"en": "Mountain God of Nakhwa, please check your audio.", "ja": "落花山の山神様、音声をご確認ください。", "zh": "落花山山神大人，请检查一下音频。"}},
+  {"t": 15.75, "name": "도담(설앙산)", "body": "자막은 잘 보여", "tr": {"en": "The subtitles show up fine though", "ja": "字幕はちゃんと見えるけどな", "zh": "字幕倒是看得很清楚"}},
+  {"t": 19.12, "name": "백운(수롹산)", "body": "니네 일부러 소리 껐지ㅡㅡ", "tr": {"en": "You muted yourselves on purpose, didn't you -_-", "ja": "わざと音消しただろ -_-", "zh": "你们是故意关声音的吧 -_-"}},
+  {"t": 30.75, "name": "백운(수롹산)", "body": "뭐가 그렇게 신나냐 너넨", "tr": {"en": "What are you two so excited about", "ja": "何がそんなに楽しいんだよ、お前ら", "zh": "你们俩在乐什么啊"}},
+  {"t": 32.12, "name": "서하(청령산)", "body": "첫 번째와 두 번째는 획의 굵기가 다릅니다.", "tr": {"en": "The first and second differ in stroke weight.", "ja": "一つ目と二つ目は画の太さが違います。", "zh": "第一个和第二个的笔画粗细不同。"}},
+  {"t": 33.5, "name": "도담(설앙산)", "body": "솔직히 너네가 봐도 차이 안 나지? 이걸 왜 회의로 열었을까.", "tr": {"en": "Honestly, you can't tell the difference either, right? Why is this even a meeting.", "ja": "正直、お前らが見ても違い分かんないだろ？なんでこれで会議開いたんだか。", "zh": "说实话你们也看不出区别吧？这为什么要开会啊。"}},
+  {"t": 35.12, "name": "백운(수롹산)", "body": "야 이안아 지우한테서 좀 떨어져 봐ㅋㅋㅋ", "tr": {"en": "Hey Ian, scoot away from Jiwoo a bit lol", "ja": "おいイアン、ちょっとジウから離れろってw", "zh": "喂Ian，离Jiwoo远一点哈哈哈"}},
+  {"t": 37.75, "name": "서하(청령산)", "body": "회의에 집중해 주십시오.", "tr": {"en": "Please focus on the meeting.", "ja": "会議に集中してください。", "zh": "请专心开会。"}},
+  {"t": 50.38, "name": "백운(수롹산)", "body": "아니 나 지우 저렇게 웃는 거 처음 봄…….", "tr": {"en": "Wait, I've never seen Jiwoo laugh like that…….", "ja": "いや、ジウがあんなふうに笑うの初めて見た……。", "zh": "不是，我第一次见Jiwoo那样笑……。"}},
+  {"t": 51.75, "name": "도담(설앙산)", "body": "저걸 처음 본다고? 저 염장질을 처음 본다고?", "tr": {"en": "You've never seen that? Never seen them flaunt it like that?", "ja": "あれを初めて見るって？あのイチャつきを初めて見るって？", "zh": "你第一次见？第一次见他们这么秀恩爱？"}},
+  {"t": 52.88, "name": "백운(수롹산)", "body": "아니 진짜 너 이렇게까지 웃을 수 있는 애였냐", "tr": {"en": "Seriously, you could laugh this much?", "ja": "マジで、お前こんなに笑える奴だったのか", "zh": "真的假的，你原来能笑成这样？"}},
+  {"t": 53.88, "name": "해나(우안산 권속)", "body": "이안님이랑 계실 때는 늘 저러십니다.", "tr": {"en": "She's always like that when she's with Lady Ian.", "ja": "イアン様とご一緒の時はいつもあんな感じです。", "zh": "和Ian大人在一起的时候一直都这样。"}},
+  {"t": 55.12, "name": "도담(설앙산)", "body": "또 지들만의 세상이지 또.", "tr": {"en": "Off in their own little world again.", "ja": "また二人だけの世界かよ。", "zh": "又是他们俩的二人世界。"}},
+  {"t": 56.38, "name": "서하(청령산)", "body": "엄연히 다릅니다. 진지하게 골라 주십시오.", "tr": {"en": "They are clearly different. Please choose seriously.", "ja": "明らかに違います。真剣に選んでください。", "zh": "明明不一样。请认真选择。"}},
+  {"t": 59.25, "name": "태을(산령부)", "body": "웃음이 많아진건 좋은 일이다.", "tr": {"en": "It is a good thing she laughs more now.", "ja": "笑うことが増えたのは良いことだ。", "zh": "笑容变多了是好事。"}},
+  {"t": 61.25, "name": "백운(수롹산)", "body": "야 염장질이라는 단어가 그렇게 웃겨?", "tr": {"en": "Hey, is the word 'flaunting' that funny?", "ja": "おい、「イチャつき」って言葉がそんなに面白いか？", "zh": "喂，“秀恩爱”这个词有那么好笑吗？"}},
+  {"t": 62.88, "name": "도담(설앙산)", "body": "아주 신났네 그냥", "tr": {"en": "They're having the time of their lives", "ja": "すっかりはしゃいでるな", "zh": "可真够开心的"}},
+  {"t": 64.38, "name": "백운(수롹산)", "body": "아니 회의하다 말고 둘이 왜 저래ㅡㅡ", "tr": {"en": "Why are they like this in the middle of a meeting -_-", "ja": "会議中に二人して何やってんだよ -_-", "zh": "开会开到一半这俩怎么回事 -_-"}},
+  {"t": 66.38, "name": "서하(청령산)", "body": "두 분, 회의에 집중해 주십시오.", "tr": {"en": "You two, please focus on the meeting.", "ja": "お二人とも、会議に集中してください。", "zh": "两位，请专心开会。"}},
+  {"t": 72.5, "name": "백운(수롹산)", "body": "아니 니네 둘만 사랑할 줄 아냐고.", "tr": {"en": "Like you two are the only ones who know how to love.", "ja": "お前ら二人しか恋愛できないのかよ。", "zh": "好像全世界只有你们俩会谈恋爱似的。"}},
+  {"t": 74.12, "name": "도담(설앙산)", "body": "백운 그만해. 말할수록 더 저럴 듯.", "tr": {"en": "Baekun, stop. The more you talk, the worse they'll get.", "ja": "ペグン、やめとけ。言えば言うほどひどくなるぞ。", "zh": "Baekun，别说了。越说他们越来劲。"}},
+  {"t": 76.25, "name": "해나(우안산 권속)", "body": "이제 시작입니다... 저거는 평소의 반의 반도 안 됩니다.", "tr": {"en": "This is just the beginning... That's not even a quarter of usual.", "ja": "まだ始まったばかりです…あれは普段の四分の一にもなりません。", "zh": "这才刚开始……这连平时的四分之一都不到。"}},
+  {"t": 79.0, "name": "백운(수롹산)", "body": "ㄷㄷ 나 쟤네랑 안 놀래 이제", "tr": {"en": "yikes, I'm not hanging out with them anymore", "ja": "ガクブル、もうあいつらと遊ばない", "zh": "瑟瑟发抖，我不跟他们玩了"}},
+  {"t": 85.0, "name": "백운(수롹산)", "body": "아!!!!!!!!!!!", "tr": {"en": "Argh!!!!!!!!!!!", "ja": "あーー!!!!!!!!!!!", "zh": "啊!!!!!!!!!!!"}},
+  {"t": 86.38, "name": "도담(설앙산)", "body": "하…….", "tr": {"en": "Sigh…….", "ja": "はぁ……。", "zh": "唉……。"}},
+  {"t": 87.75, "name": "백운(수롹산)", "body": "나 회의 나가도 되냐?", "tr": {"en": "Can I leave the meeting?", "ja": "会議抜けていいか？", "zh": "我能退出会议吗？"}},
+  {"t": 89.25, "name": "해나(우안산 권속)", "body": "저는 구십 년째 근무 중입니다.", "tr": {"en": "I've been on duty for ninety years.", "ja": "私は九十年間勤務しております。", "zh": "我已经值班九十年了。"}},
+  {"t": 90.88, "name": "서하(청령산)", "body": "백운님. 자리를 지켜 주십시오.", "tr": {"en": "Baekun. Please remain in your seat.", "ja": "ペグン様。席をお立ちにならないでください。", "zh": "Baekun大人，请留在座位上。"}},
+  {"t": 93.0, "name": "백운(수롹산)", "body": "안 궁금하다고", "tr": {"en": "I said I'm not curious", "ja": "気にならないって", "zh": "我说了我不好奇"}},
+  {"t": 94.12, "name": "백운(수롹산)", "body": "안 궁금해", "tr": {"en": "Not curious", "ja": "気にならない", "zh": "不好奇"}},
+  {"t": 95.5, "name": "태을(산령부)", "body": "그냥 둬라. 둘이 좋아 죽겠다는데.", "tr": {"en": "Leave them be. They are crazy about each other.", "ja": "放っておけ。二人とも好きでたまらんのだ。", "zh": "随他们去吧。两人爱得要命呢。"}},
+  {"t": 97.0, "name": "다래(수롹산 권속)", "body": "백운님 앞으로도 잘 모시겠습니다.", "tr": {"en": "Lord Baekun, I'll keep serving you well from here on.", "ja": "ペグン様、これからもしっかりお仕えします。", "zh": "Baekun大人，以后我也会好好侍奉您的。"}},
+  {"t": 98.12, "name": "백운(수롹산)", "body": "미친 거지? 응?", "tr": {"en": "They've lost it, right? Right?", "ja": "頭おかしいだろ？な？", "zh": "疯了吧？啊？"}},
+  {"t": 99.0, "name": "해나(우안산 권속)", "body": "견디셔야 합니다.", "tr": {"en": "You must endure.", "ja": "耐えてください。", "zh": "您得忍着。"}},
+  {"t": 99.88, "name": "도담(설앙산)", "body": "나 그냥 사랑 모를게", "tr": {"en": "I'll just stay clueless about love", "ja": "俺はもう恋なんて知らなくていい", "zh": "我还是不懂爱情算了"}},
+  {"t": 100.62, "name": "백운(수롹산)", "body": "나 회의 나가도 되냐?", "tr": {"en": "Can I leave the meeting?", "ja": "会議抜けていいか？", "zh": "我能退出会议吗？"}},
+  {"t": 101.25, "name": "바우(설앙산 권속)", "body": "해나야 오늘은 내가 차 내올게...", "tr": {"en": "Haena, I'll make the tea today...", "ja": "ヘナ、今日は俺がお茶淹れるよ…", "zh": "Haena，今天我来泡茶吧……"}},
+  {"t": 102.0, "name": "서하(청령산)", "body": "백운님. 자리를 지켜 주십시오.", "tr": {"en": "Baekun. Please remain in your seat.", "ja": "ペグン様。席をお立ちにならないでください。", "zh": "Baekun大人，请留在座位上。"}},
+  {"t": 102.75, "name": "백운(수롹산)", "body": "무슨 의미겠냐?? 네 권속 안쓰럽다는 거 아니겠냐???", "tr": {"en": "What do you think it means?? That he feels sorry for your attendant???", "ja": "どういう意味だと思う？？お前の眷属がかわいそうってことだろ？？？", "zh": "还能是什么意思？？不就是心疼你的眷属吗？？？"}},
+  {"t": 104.0, "name": "도담(설앙산)", "body": "내 권속한테 시비 걸지 마라", "tr": {"en": "Don't pick on my attendant", "ja": "俺の眷属に絡むな", "zh": "别找我眷属的茬"}},
+  {"t": 105.0, "name": "서하(청령산)", "body": "제발 회의에 집중해 주십시오 여러분.", "tr": {"en": "Everyone, please, focus on the meeting.", "ja": "皆さん、どうか会議に集中してください。", "zh": "各位，拜托专心开会。"}},
+  {"t": 106.62, "name": "백운(수롹산)", "body": "아 서하 표정 봐ㅋㅋㅋㅋㅋㅋ", "tr": {"en": "lol look at Seoha's face", "ja": "ソハの顔見てみろwwwww", "zh": "哈哈哈哈看Seoha的表情"}},
+  {"t": 108.0, "name": "서하(청령산)", "body": "백운님 제발 집중.", "tr": {"en": "Baekun, please. Focus.", "ja": "ペグン様、どうか集中を。", "zh": "Baekun大人，拜托专心。"}},
+  {"t": 115.62, "name": "백운(수롹산)", "body": "이제 쟤까지 난리다", "tr": {"en": "Now even she's going wild", "ja": "今度はあいつまで大騒ぎだ", "zh": "现在连她也闹起来了"}},
+  {"t": 116.88, "name": "도담(설앙산)", "body": "네가 빌미를 줬잖아......", "tr": {"en": "You're the one who gave them an opening......", "ja": "お前がきっかけ作ったんだろ……", "zh": "是你给了他们借口……"}},
+  {"t": 118.12, "name": "해나(우안산 권속)", "body": "여기서 마무리하시는 건 어떠신가요...", "tr": {"en": "Perhaps we could wrap up here...", "ja": "ここで締めくくってはいかがでしょうか…", "zh": "要不就在这里结束吧……"}},
+  {"t": 119.25, "name": "백운(수롹산)", "body": "그래 다~ 내 탓이다 500년을 내가 건드렸다 그래", "tr": {"en": "Fine, it's all my fault, I'm the one who poked the 500 years, happy?", "ja": "はいはい全部俺のせいだよ、500年に触れた俺が悪いよ", "zh": "好好好都怪我，是我戳到500年了行吧"}},
+  {"t": 120.62, "name": "서하(청령산)", "body": "글꼴은 기존 서식을 유지하는 것으로 정리하겠습니다.", "tr": {"en": "We'll conclude by keeping the existing font.", "ja": "書体は既存の書式を維持することでまとめます。", "zh": "字体就决定沿用原有格式。"}},
+  {"t": 122.0, "name": "도담(설앙산)", "body": "드디어.", "tr": {"en": "Finally.", "ja": "やっと。", "zh": "终于。"}}
 ];
 
 // 영상이 끝난 뒤 이어지는 채팅 (d = 영상 종료 후 몇 초)
 const END_SCRIPT = [
-  {"d": 0.0, "name": "시스템", "body": "네트워크 연결이 끊어졌습니다."},
-  {"d": 1.05, "name": "백운(수롹산)", "body": "?"},
-  {"d": 2.17, "name": "도담(설앙산)", "body": "어, 끊겼네."},
-  {"d": 3.3, "name": "백운(수롹산)", "body": "야ㅋㅋㅋㅋㅋㅋㅋㅋ"},
-  {"d": 4.92, "name": "해나(우안산 권속)", "body": "낙화산 산신님과 우안산 산신님의 연결이 종료되었습니다."},
-  {"d": 7.05, "name": "서하(청령산)", "body": "… 다음 안건으로 넘어가겠습니다."}
+  {"d": 0.0, "name": "시스템", "body": "네트워크 연결이 끊어졌습니다.", "tr": {"en": "Network connection lost.", "ja": "ネットワーク接続が切断されました。", "zh": "网络连接已断开。"}},
+  {"d": 1.05, "name": "백운(수롹산)", "body": "?", "tr": {"en": "?", "ja": "？", "zh": "？"}},
+  {"d": 2.17, "name": "도담(설앙산)", "body": "어, 끊겼네.", "tr": {"en": "Oh, it cut out.", "ja": "あ、切れた。", "zh": "哦，断了。"}},
+  {"d": 3.3, "name": "백운(수롹산)", "body": "야ㅋㅋㅋㅋㅋㅋㅋㅋ", "tr": {"en": "lmaooo", "ja": "おいwwwwww", "zh": "喂哈哈哈哈哈哈"}},
+  {"d": 4.92, "name": "해나(우안산 권속)", "body": "낙화산 산신님과 우안산 산신님의 연결이 종료되었습니다.", "tr": {"en": "The Mountain Gods of Nakhwa and Uan have been disconnected.", "ja": "落花山の山神様とウアン山の山神様の接続が終了しました。", "zh": "落花山山神与Uan山山神的连接已结束。"}},
+  {"d": 7.05, "name": "서하(청령산)", "body": "… 다음 안건으로 넘어가겠습니다.", "tr": {"en": "… Moving on to the next item on the agenda.", "ja": "…次の議題に移ります。", "zh": "……进入下一个议题。"}}
 ];
+
+// 자막 (영상 위에 언어별로 띄움). who: G=이안(초록) P=지우(분홍), x=가로 위치(영상 너비 비율)
+const OVERLAY_SUBS = true;             // 자막을 영상 위에 언어별로 띄움
+const SUBS = [
+  {"t0": 0.0, "t1": 2.5, "who": "G", "x": 0.2364, "ko": "여러분 안녕 잘 들려요?", "en": "Hi everyone, can you hear us?", "ja": "みなさんこんにちは、聞こえますか？", "zh": "大家好，听得到吗？"},
+  {"t0": 2.5, "t1": 7.0, "who": "G", "x": 0.2376, "ko": "어, 뭐야 반지가 좀\n커서 날아갈 뻔했어", "en": "Whoa, my ring's a bit big,\nit almost flew off", "ja": "あれ、指輪がちょっと\n大きくて飛びそうだった", "zh": "哎，戒指有点大\n差点飞出去了"},
+  {"t0": 6.75, "t1": 8.25, "who": "P", "x": 0.7426, "ko": "조심해, 웅", "en": "Careful, okay?", "ja": "気をつけて、ね", "zh": "小心点，嗯"},
+  {"t0": 7.5, "t1": 9.5, "who": "G", "x": 0.2351, "ko": "웅, 안 날아갔어 ㅋㅋㅋ", "en": "Yep, it didn't fly off lol", "ja": "うん、飛んでないよw", "zh": "嗯，没飞走哈哈哈"},
+  {"t0": 8.75, "t1": 10.25, "who": "P", "x": 0.7426, "ko": "반지 바꿀까? 너무 커?", "en": "Should we swap the ring? Too big?", "ja": "指輪替えようか？大きすぎる？", "zh": "要换戒指吗？太大了？"},
+  {"t0": 9.5, "t1": 12.0, "who": "G", "x": 0.2351, "ko": "아냐, 어?\n근데 서하 씨 말씀하시는 거", "en": "Nah, huh?\nBut it looks like Seoha's talking", "ja": "ううん、あれ？\nでもソハさんが話してるみたい", "zh": "不用，咦？\n好像是Seoha在说话"},
+  {"t0": 12.0, "t1": 14.75, "who": "G", "x": 0.2389, "ko": "같은데 소리가\n안 들려 뭐지?", "en": "but there's no sound,\nwhat's going on?", "ja": "なのに音が\n聞こえない、なんで？", "zh": "但是没有声音\n怎么回事？"},
+  {"t0": 14.25, "t1": 15.75, "who": "P", "x": 0.7426, "ko": "음, 뭐지?", "en": "Hm, what is it?", "ja": "うーん、なんだろ？", "zh": "嗯，怎么了？"},
+  {"t0": 15.25, "t1": 18.25, "who": "G", "x": 0.2364, "ko": "자막은 켜져 있는데 우리\n목소리가 안 들리나봐", "en": "The subtitles are on, but I guess\nthey can't hear our voices", "ja": "字幕は出てるのに\n私たちの声が聞こえないみたい", "zh": "字幕开着，但好像\n听不到我们的声音"},
+  {"t0": 18.25, "t1": 20.25, "who": "G", "x": 0.2364, "ko": "흠, 채팅으로 말씀해 주세요!", "en": "Hm, please tell us in the chat!", "ja": "うーん、チャットで言ってください！", "zh": "嗯，请在聊天里说吧！"},
+  {"t0": 20.25, "t1": 23.75, "who": "G", "x": 0.2364, "ko": "글꼴 다섯 개 보이는데,\n이거 고르면 되는 거죠?!", "en": "I see five fonts,\nwe just pick one, right?!", "ja": "フォントが五つ見えるけど、\nこれを選べばいいんですよね？！", "zh": "我看到五种字体，\n选一个就行了对吧？！"},
+  {"t0": 23.75, "t1": 27.0, "who": "G", "x": 0.2351, "ko": "근데 저거 진짜 다\n똑같은 거 아니에요?", "en": "But aren't those\nliterally all the same?", "ja": "でもあれ、本当に全部\n同じじゃないですか？", "zh": "可是那些不是\n全都一样吗？"},
+  {"t0": 26.75, "t1": 28.25, "who": "P", "x": 0.7426, "ko": "그러니까", "en": "Right?", "ja": "ほんとそれ", "zh": "就是说啊"},
+  {"t0": 28.0, "t1": 31.5, "who": "G", "x": 0.2389, "ko": "아니, 이거 진짜\n너무 거기서 거기야", "en": "No, seriously,\nthey're basically identical", "ja": "いや、これ本当に\n似たり寄ったりすぎる", "zh": "不是，这真的\n半斤八两啊"},
+  {"t0": 37.5, "t1": 40.25, "who": "G", "x": 0.2376, "ko": "아니, 아니 진짜로\n다 똑같잖아", "en": "No, no, for real,\nthey're all the same", "ja": "いや、いや本当に\n全部同じじゃん", "zh": "不是，不是，真的\n全都一样嘛"},
+  {"t0": 40.25, "t1": 41.75, "who": "G", "x": 0.2376, "ko": "아, 언니 표정 봐\n언니도 웃기지?", "en": "Oh, look at your face,\nyou think it's funny too?", "ja": "あ、オンニの顔見て\nオンニも笑えるでしょ？", "zh": "啊，看姐姐的表情\n姐姐也觉得好笑吧？"},
+  {"t0": 41.75, "t1": 45.25, "who": "G", "x": 0.2351, "ko": "그니까 이게 다른 거라는데", "en": "So they're saying these are different", "ja": "だから、これが違うものなんだって", "zh": "所以说这些是不一样的"},
+  {"t0": 45.25, "t1": 47.0, "who": "G", "x": 0.2376, "ko": "음, 언니는 뭐가\n더 나아 보여?", "en": "Hm, which one\nlooks better to you?", "ja": "うーん、オンニはどれが\nいいと思う？", "zh": "嗯，姐姐觉得\n哪个更好？"},
+  {"t0": 47.0, "t1": 51.25, "who": "G", "x": 0.2376, "ko": "아, 난 첫 번째가 좀\n더 나은 것 같은데?", "en": "Oh, I think the first one\nis a little better?", "ja": "あ、私は一つ目のほうが\nちょっといいかな？", "zh": "啊，我觉得第一个\n好一点？"},
+  {"t0": 51.0, "t1": 52.5, "who": "P", "x": 0.7426, "ko": "뭐가 다른 거야", "en": "What's even different?", "ja": "何が違うの", "zh": "哪里不一样啊"},
+  {"t0": 52.25, "t1": 56.25, "who": "G", "x": 0.2351, "ko": "그냥 원래 쓰던 거\n씁시다 여러분", "en": "Let's just use\nthe old one, everyone", "ja": "もう元のやつ\n使いましょうよ、みなさん", "zh": "大家就用\n原来那个吧"},
+  {"t0": 58.0, "t1": 61.75, "who": "G", "x": 0.2364, "ko": "우리 언니 웃는 거 예쁘죠?\n장난 아니죠?", "en": "Isn't her smile pretty?\nIsn't it unreal?", "ja": "うちのオンニの笑顔、可愛いでしょ？\nやばくないですか？", "zh": "我家姐姐笑起来很美吧？\n是不是绝了？"},
+  {"t0": 62.25, "t1": 66.5, "who": "G", "x": 0.2364, "ko": "아 염장질이래 웃겨 죽겠네", "en": "Haha, they're calling it flaunting, I'm dying", "ja": "イチャつきだって、笑い死にそう", "zh": "哈哈说我们秀恩爱，笑死我了"},
+  {"t0": 67.0, "t1": 69.5, "who": "G", "x": 0.2364, "ko": "아니 사랑하면 다 그런 거\n아니에요? 옆에 앉아 있는데", "en": "But isn't that just what love is?\nShe's sitting right next to me", "ja": "でも好きならみんなそうじゃ\nないですか？隣に座ってるのに", "zh": "相爱的人不都这样吗？\n她就坐在我旁边啊"},
+  {"t0": 69.5, "t1": 72.75, "who": "G", "x": 0.2351, "ko": "예쁘고 귀엽고 그러면\n웃을 수도 있는 거지 뭐", "en": "If she's pretty and cute,\nof course I'm gonna smile", "ja": "可愛くて愛おしかったら\n笑っちゃうこともあるでしょ", "zh": "又美又可爱的话\n笑一下也很正常嘛"},
+  {"t0": 73.5, "t1": 76.25, "who": "G", "x": 0.2376, "ko": "사랑을 몰라도 너무 몰라", "en": "You really know nothing about love", "ja": "恋を知らなすぎる", "zh": "真是太不懂爱情了"},
+  {"t0": 77.0, "t1": 80.75, "who": "P", "x": 0.7426, "ko": "이안이가 말하는 게 재밌어\n그렇지 않아?", "en": "The way Ian talks is so fun,\ndon't you think?", "ja": "イアンの話し方が面白いの\nそう思わない？", "zh": "Ian说话真有意思\n不是吗？"},
+  {"t0": 80.0, "t1": 84.0, "who": "G", "x": 0.2364, "ko": "무슨 소리야,\n예쁘다고 해 줘야지", "en": "What are you saying,\nyou should call me pretty", "ja": "何言ってるの、\n可愛いって言ってよ", "zh": "说什么呢，\n应该夸我漂亮才对"},
+  {"t0": 84.25, "t1": 87.5, "who": "P", "x": 0.7438, "ko": "응, 예뻐 예뻐서\n웃음이 나와", "en": "Yes, you're pretty, so pretty\nit makes me smile", "ja": "うん、可愛い、可愛くて\n笑っちゃう", "zh": "嗯，漂亮，漂亮得\n让我忍不住笑"},
+  {"t0": 88.25, "t1": 90.25, "who": "G", "x": 0.2364, "ko": "제가 가끔 이제\n그런 생각을 해요", "en": "Sometimes I think\nabout it, you know", "ja": "私、たまに\nこう思うんです", "zh": "我有时候会\n这样想"},
+  {"t0": 90.25, "t1": 92.75, "who": "G", "x": 0.2351, "ko": "그니까 최지우가 예쁜 건\n사실이잖아요 팩트", "en": "Choi Jiwoo being pretty\nis just a fact, right?", "ja": "チェ・ジウが可愛いのは\n事実じゃないですか、ファクト", "zh": "Choi Jiwoo漂亮\n这是事实啊，事实"},
+  {"t0": 93.0, "t1": 95.0, "who": "G", "x": 0.2364, "ko": "그리고?\n결혼한 지 오래됐다고", "en": "And?\nJust because we've been married a long time", "ja": "それに？\n結婚して長いからって", "zh": "还有？\n结婚很久了又怎样"},
+  {"t0": 95.25, "t1": 98.0, "who": "G", "x": 0.2364, "ko": "사랑이 덜해져야\n하는 건 아니잖아요?", "en": "doesn't mean we have\nto love each other less, right?", "ja": "愛が薄れなきゃ\nいけないわけじゃないでしょ？", "zh": "也不代表爱\n就得变少吧？"},
+  {"t0": 98.0, "t1": 100.75, "who": "G", "x": 0.2364, "ko": "와, 이 사람들\n사랑을 아예 모르네", "en": "Wow, these people\nknow nothing about love", "ja": "わあ、この人たち\n恋を全然知らないね", "zh": "哇，这些人\n完全不懂爱情"},
+  {"t0": 100.5, "t1": 102.0, "who": "P", "x": 0.7426, "ko": "네가 없잖아", "en": "They don't have you", "ja": "あなたがいないもんね", "zh": "他们没有你嘛"},
+  {"t0": 102.75, "t1": 106.0, "who": "G", "x": 0.2376, "ko": "아니 잠깐만 바우야\n그거 무슨 의미야?", "en": "Wait a sec, Bau,\nwhat's that supposed to mean?", "ja": "ちょっと待って、バウ\nそれどういう意味？", "zh": "等一下，Bau\n那是什么意思？"},
+  {"t0": 105.75, "t1": 107.25, "who": "P", "x": 0.7438, "ko": "아니, 우리가\n오백 년을 기다려서", "en": "I mean, we waited\nfive hundred years", "ja": "いや、私たち\n五百年待って", "zh": "不是，我们\n等了五百年"},
+  {"t0": 107.25, "t1": 109.75, "who": "P", "x": 0.7438, "ko": "만났는데 이럴 수\n있는 거 아니에요?", "en": "to finally meet, so isn't\nthis allowed?", "ja": "やっと会えたのに、こうなるのは\n当然じゃないですか？", "zh": "才重逢的，这样\n不是很正常吗？"},
+  {"t0": 110.5, "t1": 113.5, "who": "P", "x": 0.7438, "ko": "내가 지금 1,2년도 아니고\n500년을 기다렸는데", "en": "It wasn't a year or two,\nI waited 500 years", "ja": "一年や二年じゃなくて\n500年待ったんだよ", "zh": "我等的不是一两年\n是500年"},
+  {"t0": 113.5, "t1": 115.5, "who": "P", "x": 0.7426, "ko": "억울하면 너희도 사랑해", "en": "If you're jealous, go fall in love too", "ja": "悔しかったらあなたたちも恋して", "zh": "不服的话你们也去谈恋爱"},
+  {"t0": 115.0, "t1": 116.5, "who": "G", "x": 0.2351, "ko": "그렇게 하세요", "en": "Go ahead", "ja": "そうしてください", "zh": "就这么办吧"},
+  {"t0": 115.75, "t1": 121.75, "who": "P", "x": 0.7413, "ko": "오백 년을 기다린 사랑인데\n애틋하지 않겠어?", "en": "It's a love I waited five hundred years for,\nhow could it not be precious?", "ja": "五百年待った恋なのに\n愛おしくないわけないでしょ？", "zh": "这是等了五百年的爱\n怎么会不珍惜？"},
+  {"t0": 123.0, "t1": 125.75, "who": "G", "x": 0.2376, "ko": "아니, 근데 우리가\n뭘 잘못했다고?", "en": "I mean, what did\nwe even do wrong?", "ja": "いや、でも私たち\n何か悪いことした？", "zh": "不是，我们到底\n做错什么了？"},
+  {"t0": 125.5, "t1": 127.0, "who": "P", "x": 0.7426, "ko": "그러게", "en": "I know, right?", "ja": "ほんとにね", "zh": "就是啊"},
+  {"t0": 127.0, "t1": 127.75, "who": "G", "x": 0.2364, "ko": "사랑이라는 게,", "en": "Love is,", "ja": "恋っていうのは、", "zh": "所谓爱情，"},
+  {"t0": 127.75, "t1": 130.5, "who": "G", "x": 0.2351, "ko": "오래 살아도 좋고,\n봐도 또 보고 싶고", "en": "good even after a long life,\nand you want to see them again and again", "ja": "長く生きても良くて、\n見てもまた見たくなるもの", "zh": "活得再久也美好，\n看了还想再看"}
+];
+
+// 화면 문구 번역
+const UI = {
+ "date": {
+  "ko": "10월 22일 수요일",
+  "en": "Wednesday, October 22",
+  "ja": "10月22日 水曜日",
+  "zh": "10月22日 星期三"
+ },
+ "app": {
+  "ko": "산신 커뮤니티 · 화상 회의",
+  "en": "Mountain Gods Community · Video Meeting",
+  "ja": "山神コミュニティ · ビデオ会議",
+  "zh": "山神社区 · 视频会议"
+ },
+ "appNow": {
+  "ko": "산신 커뮤니티 · 지금",
+  "en": "Mountain Gods Community · now",
+  "ja": "山神コミュニティ · たった今",
+  "zh": "山神社区 · 刚刚"
+ },
+ "invite": {
+  "ko": "'서하' 님이 화상 회의에 초대하셨습니다.",
+  "en": "'Seoha' has invited you to a video meeting.",
+  "ja": "「ソハ」さんがビデオ会議に招待しました。",
+  "zh": "“Seoha”邀请您参加视频会议。"
+ },
+ "ask": {
+  "ko": "수락하시겠습니까?",
+  "en": "Would you like to accept?",
+  "ja": "参加しますか？",
+  "zh": "是否接受？"
+ },
+ "notiBody": {
+  "ko": "'서하' 님이 화상 회의에 초대하셨습니다. 수락하시겠습니까?",
+  "en": "'Seoha' has invited you to a video meeting. Would you like to accept?",
+  "ja": "「ソハ」さんがビデオ会議に招待しました。参加しますか？",
+  "zh": "“Seoha”邀请您参加视频会议。是否接受？"
+ },
+ "no": {
+  "ko": "거절",
+  "en": "Decline",
+  "ja": "拒否",
+  "zh": "拒绝"
+ },
+ "yes": {
+  "ko": "수락",
+  "en": "Accept",
+  "ja": "参加",
+  "zh": "接受"
+ },
+ "ok": {
+  "ko": "확인",
+  "en": "OK",
+  "ja": "OK",
+  "zh": "确定"
+ },
+ "seohaMsg": {
+  "ko": "각 산의 산신 및 담당 권속께서는 필히 참석해달라고 말씀 드렸을텐데요.",
+  "en": "I believe I made it clear that every mountain god and their attendant must attend.",
+  "ja": "各山の山神様と担当の眷属の皆様は必ずご出席くださいと申し上げたはずですが。",
+  "zh": "我应该说过，各山山神及负责的眷属务必出席。"
+ },
+ "comment": {
+  "ko": "댓글 달기...",
+  "en": "Add a comment...",
+  "ja": "コメントする...",
+  "zh": "发表评论..."
+ },
+ "post": {
+  "ko": "게시",
+  "en": "Post",
+  "ja": "投稿",
+  "zh": "发送"
+ },
+ "ended": {
+  "ko": "회의가 종료되었습니다",
+  "en": "The meeting has ended",
+  "ja": "会議は終了しました",
+  "zh": "会议已结束"
+ },
+ "replay": {
+  "ko": "다시 보기",
+  "en": "Watch again",
+  "ja": "もう一度見る",
+  "zh": "重新观看"
+ },
+ "slow": {
+  "ko": "조금만 천천히 보내 주세요",
+  "en": "Please slow down a little",
+  "ja": "少しゆっくり送ってください",
+  "zh": "请稍微慢一点发送"
+ },
+ "fail": {
+  "ko": "댓글이 저장되지 않았어요",
+  "en": "Your comment wasn't saved",
+  "ja": "コメントが保存されませんでした",
+  "zh": "评论未能保存"
+ },
+ "now": {
+  "ko": "지금",
+  "en": "now",
+  "ja": "たった今",
+  "zh": "刚刚"
+ },
+ "lang": {
+  "ko": "언어",
+  "en": "Language",
+  "ja": "言語",
+  "zh": "语言"
+ }
+};
 /* ================================================ */
 
 const $ = s => document.querySelector(s);
@@ -421,18 +607,45 @@ function placeWallpaper(){
 placeWallpaper(); addEventListener("resize", placeWallpaper);
 
 /* ---- 잠금화면 알림 ---- */
-function addNoti(from, msg, time){
-  const el = document.createElement("div");
-  el.className = "noti glass";
-  el.innerHTML = `<div class="appic"><svg class="logo" viewBox="7 3 86 89"><use href="#hlogo"/></svg></div>
-    <div class="body"><div class="top"><b></b><span></span></div><div class="msg"></div></div>`;
-  el.querySelector("b").textContent = from;
-  el.querySelector(".top span").textContent = time;
-  el.querySelector(".msg").textContent = msg;
-  notis.prepend(el);
-  while(notis.children.length > 3) notis.lastChild.remove();
+/* ---- 언어 ---- */
+const LANGS = ["ko","zh","en","ja"];
+let LANG = store("nbc_live_lang");
+if(!LANGS.includes(LANG)) LANG = "ko";
+const t = k => (UI[k] && (UI[k][LANG] || UI[k].ko)) || k;
+const bodyFor = it => (LANG !== "ko" && it.tr && it.tr[LANG]) ? it.tr[LANG] : it.body;
+const notiList = [];
+function renderNotis(){
+  notis.innerHTML = "";
+  notiList.slice(-3).forEach(n => {
+    const el = document.createElement("div");
+    el.className = "noti glass";
+    el.innerHTML = `<div class="appic"><svg class="logo" viewBox="7 3 86 89"><use href="#hlogo"/></svg></div>
+      <div class="body"><div class="top"><b></b><span></span></div><div class="msg"></div></div>`;
+    el.querySelector("b").textContent = n.from;
+    el.querySelector(".top span").textContent = n.time === "now" ? t("now") : n.time;
+    el.querySelector(".msg").textContent = t(n.key);
+    notis.prepend(el);
+  });
 }
-addNoti("서하(청령산)", "'서하' 님이 화상 회의에 초대하셨습니다. 수락하시겠습니까?", "18:50");
+function addNoti(from, key, time){ notiList.push({from, key, time}); renderNotis(); }
+function applyLang(){
+  document.documentElement.lang = LANG === "zh" ? "zh-Hans" : LANG;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  document.querySelectorAll("#langMenu button").forEach(b => b.setAttribute("aria-checked", b.dataset.lang === LANG ? "true" : "false"));
+  renderNotis();
+  if(typeof placeWallpaper === "function") setTimeout(placeWallpaper, 0);
+}
+const globe = $("#globe"), langMenu = $("#langMenu");
+globe.addEventListener("click", e => { e.stopPropagation(); langMenu.hidden = !langMenu.hidden; });
+langMenu.addEventListener("click", e => {
+  const b = e.target.closest("button[data-lang]"); if(!b) return;
+  LANG = b.dataset.lang; store("nbc_live_lang", LANG); applyLang(); langMenu.hidden = true;
+});
+document.addEventListener("click", e => { if(!langMenu.hidden && !langMenu.contains(e.target) && e.target !== globe) langMenu.hidden = true; });
+
+addNoti("서하(청령산)", "notiBody", "18:50");
+applyLang();
 setTimeout(()=>{ scrim.classList.add("show"); placeWallpaper(); }, 900);
 
 const invite = $("#invite");
@@ -468,20 +681,44 @@ function addToTimeline(item){
   timeline.push(item);
   timeline.sort((a,b)=>a.t-b.t);
 }
-SCRIPT.forEach((s,i)=> addToTimeline({t:s.t, name:s.name, body:s.body, key:"s"+i}));
+SCRIPT.forEach((s,i)=> addToTimeline({t:s.t, name:s.name, body:s.body, tr:s.tr, key:"s"+i}));
 
 function tick(){
-  const t = vid.currentTime || 0;
-  if(t + 0.5 < lastT){ shown.clear(); chat.innerHTML = ""; }   // 처음으로 돌아갔을 때
+  const now = vid.currentTime || 0;
+  if(now + 0.5 < lastT){ shown.clear(); chat.innerHTML = ""; }   // 처음으로 돌아갔을 때
   for(const it of timeline){
-    if(it.t > t) break;
+    if(it.t > now) break;
     if(shown.has(it.key)) continue;
     shown.add(it.key);
-    if(it.t >= t - 3) showComment(it.name, it.body, it.mine ? "me" : "");
+    if(it.t >= now - 3) showComment(it.name, bodyFor(it), it.mine ? "me" : "");
   }
-  lastT = t;
+  lastT = now;
+  renderSubs(now);
   requestAnimationFrame(tick);
 }
+
+/* ---- 자막 (언어별) ---- */
+const subsEl = $("#subs"); let subKey = "";
+function renderSubs(now){
+  if(!OVERLAY_SUBS){ if(subKey){ subsEl.innerHTML=""; subKey=""; } return; }
+  const act = SUBS.filter(x => now >= x.t0 && now < x.t1);
+  const key = LANG + act.map(x => x.t0).join(",");
+  if(key === subKey) return; subKey = key;
+  const W = live.clientWidth, H = live.clientHeight, vw = vid.videoWidth || 808, vh = vid.videoHeight || 1440;
+  const sc = Math.min(W/vw, H/vh), ox = (W - vw*sc)/2, oy = (H - vh*sc)/2;
+  subsEl.innerHTML = "";
+  act.forEach(x => {
+    const d = document.createElement("div");
+    d.className = "sub " + x.who;
+    d.textContent = x[LANG] || x.ko;
+    d.style.left = (ox + vw*sc*x.x) + "px";
+    d.style.top = (oy + vh*sc*0.513) + "px";
+    d.style.fontSize = Math.max(13, vh*sc*0.0215) + "px";
+    d.style.maxWidth = (vw*sc*0.46) + "px";
+    subsEl.appendChild(d);
+  });
+}
+addEventListener("resize", ()=>{ subKey=""; });
 
 /* ---- 하트 ---- */
 const HEART_COLORS = ["#ff3b5c","#ff6b8a","#ff9f43","#ffd166","#f368e0","#ff4757","#ff7eb3"];
@@ -566,7 +803,7 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const body = msg.value.trim();
   if(!body) return;
-  if(Date.now() - lastSend < 2500){ toast("조금만 천천히 보내 주세요"); return; }
+  if(Date.now() - lastSend < 2500){ toast(t("slow")); return; }
   lastSend = Date.now();
   const t = Math.round((vid.currentTime || 0) * 10) / 10;
   msg.value = ""; form.classList.remove("typing");
@@ -578,7 +815,7 @@ form.addEventListener("submit", async (e) => {
     const realKey = (!error && data) ? "c"+data.id : key;
     if(!error && data){ item.key = realKey; shown.add(realKey); }
     if(room) room.send({type:"broadcast", event:"comment", payload:{t, name:myLabel, body, key:realKey}});
-    if(error) toast("댓글이 저장되지 않았어요");
+    if(error) toast(t("fail"));
   }
 });
 
@@ -630,7 +867,7 @@ function fadeMusic(){ const m=$("#bgm"); if(!m || m.paused) return; const v0=m.v
 function clearEnd(){ endTimers.forEach(clearTimeout); endTimers = []; }
 vid.addEventListener("ended", ()=>{
   clearEnd(); fadeMusic();
-  END_SCRIPT.forEach(m => endTimers.push(setTimeout(()=> showComment(m.name === "시스템" ? "" : m.name, m.body, m.name === "시스템" ? "sys" : ""), m.d*1000)));
+  END_SCRIPT.forEach(m => endTimers.push(setTimeout(()=> showComment(m.name === "시스템" ? "" : m.name, bodyFor(m), m.name === "시스템" ? "sys" : ""), m.d*1000)));
   const last = END_SCRIPT.length ? END_SCRIPT[END_SCRIPT.length-1].d : 0;
   endTimers.push(setTimeout(()=> $("#ended").classList.add("show"), (last + 2.2)*1000));
 });
