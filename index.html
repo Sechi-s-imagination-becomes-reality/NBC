@@ -524,7 +524,14 @@ async function startLive(){
   requestAnimationFrame(tick);
   if(!sb) return;
   // 저장된 독자 댓글
-  const {data} = await sb.from("nbc_live_comments").select("id,video_time,nickname,body").order("video_time",{ascending:true}).limit(3000);
+  // 1000개씩 끝까지 이어서 받아요 (서버 한 번 응답 제한 1000개를 넘어도 다 보이게)
+  let data = [];
+  for(let i=0; i<20000; i+=1000){
+    const r = await sb.from("nbc_live_comments").select("id,video_time,nickname,body").order("video_time",{ascending:true}).order("id",{ascending:true}).range(i, i+999);
+    if(r.error || !r.data) break;
+    data = data.concat(r.data);
+    if(r.data.length < 1000) break;
+  }
   (data||[]).forEach(r => addToTimeline({t:r.video_time, name:r.nickname, body:r.body, key:"c"+r.id, mine: r.nickname === myLabel}));
   // 누적 하트
   const h = await sb.from("nbc_live_hearts").select("count").eq("id",1).maybeSingle();
