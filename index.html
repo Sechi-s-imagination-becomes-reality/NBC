@@ -18,11 +18,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 /* ---------- phone frame (desktop) / full screen (phone) ---------- */
 #stage{position:fixed;inset:0;display:grid;place-items:center}
 #stage::before{content:"";position:absolute;inset:-40px;background:url(wallpaper.jpg) center/cover;filter:blur(40px) brightness(.45);transform:scale(1.1)}
-#phone{position:relative;width:min(390px,100vw);height:min(844px,100dvh);border-radius:52px;overflow:hidden;background:#000;
+#phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:390px;height:844px;border-radius:52px;transform-origin:center center;overflow:hidden;background:#000;
   box-shadow:0 0 0 11px #1b1b1f,0 0 0 13px #3a3a40,0 40px 90px rgba(0,0,0,.6)}
-@media (max-width:520px),(max-height:700px){
+@media (max-width:520px){
   #stage::before{display:none}
-  #phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+  #phone{left:0;top:0;width:100vw;height:100dvh;border-radius:0;box-shadow:none;transform:none!important}
 }
 
 /* ---------- lock screen ---------- */
@@ -317,64 +317,64 @@ const NAMES = ["커피","시계","아이폰","우산","연필","머그컵","지�
 
 // 산신들의 정해진 댓글 (원본 1배속 시각 × 1.25 = 0.8배속 영상 기준 초)
 const SCRIPT = [
-  {"t": 10.0, "name": "백운(수락산)", "body": "야 너네 목소리 안 들려"},
+  {"t": 10.0, "name": "백운(수롹산)", "body": "야 너네 목소리 안 들려"},
   {"t": 12.75, "name": "서하(청령산)", "body": "낙화산 산신님, 음성 확인 부탁드립니다."},
-  {"t": 15.75, "name": "도담(설악산)", "body": "자막은 잘 보여"},
-  {"t": 19.12, "name": "백운(수락산)", "body": "니네 일부러 소리 껐지ㅡㅡ"},
-  {"t": 30.75, "name": "백운(수락산)", "body": "뭐가 그렇게 신나냐 너넨"},
+  {"t": 15.75, "name": "도담(설앙산)", "body": "자막은 잘 보여"},
+  {"t": 19.12, "name": "백운(수롹산)", "body": "니네 일부러 소리 껐지ㅡㅡ"},
+  {"t": 30.75, "name": "백운(수롹산)", "body": "뭐가 그렇게 신나냐 너넨"},
   {"t": 32.12, "name": "서하(청령산)", "body": "첫 번째와 두 번째는 획의 굵기가 다릅니다."},
-  {"t": 33.5, "name": "도담(설악산)", "body": "솔직히 너네가 봐도 차이 안 나지? 이걸 왜 회의로 열었을까."},
-  {"t": 35.12, "name": "백운(수락산)", "body": "야 이안아 지우한테서 좀 떨어져 봐ㅋㅋㅋ"},
+  {"t": 33.5, "name": "도담(설앙산)", "body": "솔직히 너네가 봐도 차이 안 나지? 이걸 왜 회의로 열었을까."},
+  {"t": 35.12, "name": "백운(수롹산)", "body": "야 이안아 지우한테서 좀 떨어져 봐ㅋㅋㅋ"},
   {"t": 37.75, "name": "서하(청령산)", "body": "회의에 집중해 주십시오."},
-  {"t": 50.38, "name": "백운(수락산)", "body": "아니 나 지우 저렇게 웃는 거 처음 봄……."},
-  {"t": 51.75, "name": "도담(설악산)", "body": "저걸 처음 본다고? 저 염장질을 처음 본다고?"},
-  {"t": 52.88, "name": "백운(수락산)", "body": "아니 진짜 너 이렇게까지 웃을 수 있는 애였냐"},
+  {"t": 50.38, "name": "백운(수롹산)", "body": "아니 나 지우 저렇게 웃는 거 처음 봄……."},
+  {"t": 51.75, "name": "도담(설앙산)", "body": "저걸 처음 본다고? 저 염장질을 처음 본다고?"},
+  {"t": 52.88, "name": "백운(수롹산)", "body": "아니 진짜 너 이렇게까지 웃을 수 있는 애였냐"},
   {"t": 53.88, "name": "해나(우안산 권속)", "body": "이안님이랑 계실 때는 늘 저러십니다."},
-  {"t": 55.12, "name": "도담(설악산)", "body": "또 지들만의 세상이지 또."},
+  {"t": 55.12, "name": "도담(설앙산)", "body": "또 지들만의 세상이지 또."},
   {"t": 56.38, "name": "서하(청령산)", "body": "엄연히 다릅니다. 진지하게 골라 주십시오."},
   {"t": 59.25, "name": "태을(산령부)", "body": "웃음이 많아진건 좋은 일이다."},
-  {"t": 61.25, "name": "백운(수락산)", "body": "야 염장질이라는 단어가 그렇게 웃겨?"},
-  {"t": 62.88, "name": "도담(설악산)", "body": "아주 신났네 그냥"},
-  {"t": 64.38, "name": "백운(수락산)", "body": "아니 회의하다 말고 둘이 왜 저래ㅡㅡ"},
+  {"t": 61.25, "name": "백운(수롹산)", "body": "야 염장질이라는 단어가 그렇게 웃겨?"},
+  {"t": 62.88, "name": "도담(설앙산)", "body": "아주 신났네 그냥"},
+  {"t": 64.38, "name": "백운(수롹산)", "body": "아니 회의하다 말고 둘이 왜 저래ㅡㅡ"},
   {"t": 66.38, "name": "서하(청령산)", "body": "두 분, 회의에 집중해 주십시오."},
-  {"t": 72.5, "name": "백운(수락산)", "body": "아니 니네 둘만 사랑할 줄 아냐고."},
-  {"t": 74.12, "name": "도담(설악산)", "body": "백운 그만해. 말할수록 더 저럴 듯."},
+  {"t": 72.5, "name": "백운(수롹산)", "body": "아니 니네 둘만 사랑할 줄 아냐고."},
+  {"t": 74.12, "name": "도담(설앙산)", "body": "백운 그만해. 말할수록 더 저럴 듯."},
   {"t": 76.25, "name": "해나(우안산 권속)", "body": "이제 시작입니다... 저거는 평소의 반의 반도 안 됩니다."},
-  {"t": 79.0, "name": "백운(수락산)", "body": "ㄷㄷ 나 쟤네랑 안 놀래 이제"},
-  {"t": 85.0, "name": "백운(수락산)", "body": "아!!!!!!!!!!!"},
-  {"t": 86.38, "name": "도담(설악산)", "body": "하……."},
-  {"t": 87.75, "name": "백운(수락산)", "body": "나 회의 나가도 되냐?"},
+  {"t": 79.0, "name": "백운(수롹산)", "body": "ㄷㄷ 나 쟤네랑 안 놀래 이제"},
+  {"t": 85.0, "name": "백운(수롹산)", "body": "아!!!!!!!!!!!"},
+  {"t": 86.38, "name": "도담(설앙산)", "body": "하……."},
+  {"t": 87.75, "name": "백운(수롹산)", "body": "나 회의 나가도 되냐?"},
   {"t": 89.25, "name": "해나(우안산 권속)", "body": "저는 구십 년째 근무 중입니다."},
   {"t": 90.88, "name": "서하(청령산)", "body": "백운님. 자리를 지켜 주십시오."},
-  {"t": 93.0, "name": "백운(수락산)", "body": "안 궁금하다고"},
-  {"t": 94.12, "name": "백운(수락산)", "body": "안 궁금해"},
+  {"t": 93.0, "name": "백운(수롹산)", "body": "안 궁금하다고"},
+  {"t": 94.12, "name": "백운(수롹산)", "body": "안 궁금해"},
   {"t": 95.5, "name": "태을(산령부)", "body": "그냥 둬라. 둘이 좋아 죽겠다는데."},
-  {"t": 97.0, "name": "다래(수락산 권속)", "body": "백운님 앞으로도 잘 모시겠습니다."},
-  {"t": 98.12, "name": "백운(수락산)", "body": "미친 거지? 응?"},
+  {"t": 97.0, "name": "다래(수롹산 권속)", "body": "백운님 앞으로도 잘 모시겠습니다."},
+  {"t": 98.12, "name": "백운(수롹산)", "body": "미친 거지? 응?"},
   {"t": 99.0, "name": "해나(우안산 권속)", "body": "견디셔야 합니다."},
-  {"t": 99.88, "name": "도담(설악산)", "body": "나 그냥 사랑 모를게"},
-  {"t": 100.62, "name": "백운(수락산)", "body": "나 회의 나가도 되냐?"},
-  {"t": 101.25, "name": "바우(설악산 권속)", "body": "해나야 오늘은 내가 차 내올게..."},
+  {"t": 99.88, "name": "도담(설앙산)", "body": "나 그냥 사랑 모를게"},
+  {"t": 100.62, "name": "백운(수롹산)", "body": "나 회의 나가도 되냐?"},
+  {"t": 101.25, "name": "바우(설앙산 권속)", "body": "해나야 오늘은 내가 차 내올게..."},
   {"t": 102.0, "name": "서하(청령산)", "body": "백운님. 자리를 지켜 주십시오."},
-  {"t": 102.75, "name": "백운(수락산)", "body": "무슨 의미겠냐?? 네 권속 안쓰럽다는 거 아니겠냐???"},
-  {"t": 104.0, "name": "도담(설악산)", "body": "내 권속한테 시비 걸지 마라"},
+  {"t": 102.75, "name": "백운(수롹산)", "body": "무슨 의미겠냐?? 네 권속 안쓰럽다는 거 아니겠냐???"},
+  {"t": 104.0, "name": "도담(설앙산)", "body": "내 권속한테 시비 걸지 마라"},
   {"t": 105.0, "name": "서하(청령산)", "body": "제발 회의에 집중해 주십시오 여러분."},
-  {"t": 106.62, "name": "백운(수락산)", "body": "아 서하 표정 봐ㅋㅋㅋㅋㅋㅋ"},
+  {"t": 106.62, "name": "백운(수롹산)", "body": "아 서하 표정 봐ㅋㅋㅋㅋㅋㅋ"},
   {"t": 108.0, "name": "서하(청령산)", "body": "백운님 제발 집중."},
-  {"t": 115.62, "name": "백운(수락산)", "body": "이제 쟤까지 난리다"},
-  {"t": 116.88, "name": "도담(설악산)", "body": "네가 빌미를 줬잖아......"},
+  {"t": 115.62, "name": "백운(수롹산)", "body": "이제 쟤까지 난리다"},
+  {"t": 116.88, "name": "도담(설앙산)", "body": "네가 빌미를 줬잖아......"},
   {"t": 118.12, "name": "해나(우안산 권속)", "body": "여기서 마무리하시는 건 어떠신가요..."},
-  {"t": 119.25, "name": "백운(수락산)", "body": "그래 다~ 내 탓이다 500년을 내가 건드렸다 그래"},
+  {"t": 119.25, "name": "백운(수롹산)", "body": "그래 다~ 내 탓이다 500년을 내가 건드렸다 그래"},
   {"t": 120.62, "name": "서하(청령산)", "body": "글꼴은 기존 서식을 유지하는 것으로 정리하겠습니다."},
-  {"t": 122.0, "name": "도담(설악산)", "body": "드디어."}
+  {"t": 122.0, "name": "도담(설앙산)", "body": "드디어."}
 ];
 
 // 영상이 끝난 뒤 이어지는 채팅 (d = 영상 종료 후 몇 초)
 const END_SCRIPT = [
   {"d": 0.0, "name": "시스템", "body": "네트워크 연결이 끊어졌습니다."},
-  {"d": 1.05, "name": "백운(수락산)", "body": "?"},
-  {"d": 2.17, "name": "도담(설악산)", "body": "어, 끊겼네."},
-  {"d": 3.3, "name": "백운(수락산)", "body": "야ㅋㅋㅋㅋㅋㅋㅋㅋ"},
+  {"d": 1.05, "name": "백운(수롹산)", "body": "?"},
+  {"d": 2.17, "name": "도담(설앙산)", "body": "어, 끊겼네."},
+  {"d": 3.3, "name": "백운(수롹산)", "body": "야ㅋㅋㅋㅋㅋㅋㅋㅋ"},
   {"d": 4.92, "name": "해나(우안산 권속)", "body": "낙화산 산신님과 우안산 산신님의 연결이 종료되었습니다."},
   {"d": 7.05, "name": "서하(청령산)", "body": "… 다음 안건으로 넘어가겠습니다."}
 ];
@@ -389,6 +389,15 @@ function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); loc
 let myName = store("nbc_live_name");
 if(!myName || !NAMES.includes(myName)){ myName = NAMES[Math.floor(Math.random()*NAMES.length)]; store("nbc_live_name", myName); }
 const myLabel = `${myName}(${MOUNTAIN})`;
+
+/* ---- 컴퓨터 화면에서는 휴대폰 전체를 창 크기에 맞게 줄이기 ---- */
+function fitPhone(){
+  const ph = $("#phone");
+  if(innerWidth <= 520){ ph.style.transform = ""; return; }
+  const k = Math.min(1, (innerHeight - 40) / 844, (innerWidth - 40) / 390);
+  ph.style.transform = `translate(-50%,-50%) scale(${k})`;
+}
+fitPhone(); addEventListener("resize", fitPhone);
 
 /* ---- 배경: 두 사람 얼굴을 가운데, 시계 아래로 ---- */
 const WP = {w:1170, h:2660, fx:440, fy:1570, fw:430, fh:290};   // 사진 크기(위쪽 1100px 늘림), 두 얼굴 가운데(fx,fy), 얼굴 영역 너비·높이
@@ -520,18 +529,10 @@ async function flushHearts(){
 let started = false;
 async function startLive(){
   if(started) return; started = true;
-  if(window.msVisit) msVisit("nbc_live");   // 화상회의에 들어온 사람 수 (하루 한 번)
   requestAnimationFrame(tick);
   if(!sb) return;
   // 저장된 독자 댓글
-  // 1000개씩 끝까지 이어서 받아요 (서버 한 번 응답 제한 1000개를 넘어도 다 보이게)
-  let data = [];
-  for(let i=0; i<20000; i+=1000){
-    const r = await sb.from("nbc_live_comments").select("id,video_time,nickname,body").order("video_time",{ascending:true}).order("id",{ascending:true}).range(i, i+999);
-    if(r.error || !r.data) break;
-    data = data.concat(r.data);
-    if(r.data.length < 1000) break;
-  }
+  const {data} = await sb.from("nbc_live_comments").select("id,video_time,nickname,body").order("video_time",{ascending:true}).limit(3000);
   (data||[]).forEach(r => addToTimeline({t:r.video_time, name:r.nickname, body:r.body, key:"c"+r.id, mine: r.nickname === myLabel}));
   // 누적 하트
   const h = await sb.from("nbc_live_hearts").select("count").eq("id",1).maybeSingle();
@@ -641,7 +642,5 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("sho
 $("#viewerN").textContent = VIEWERS;
 setCount(0);
 </script>
-<!-- 방문자 수 기록 (관리자 페이지 > 방문자 통계) -->
-<script src="https://midsummer-by-sechi.github.io/visit.js" data-site="nbc" defer></script>
 </body>
 </html>
